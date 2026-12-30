@@ -855,3 +855,62 @@ addExtraDecorations();
 
 
 
+
+// ПРИНУДИТЕЛЬНОЕ ОБНОВЛЕНИЕ ШАРОВ И ФОТО
+(function fixMemories() {
+    const fixedList = [
+        { date: "01.06.2025", image: "", caption: "Хотя мы тогда и не были знакомы, но твои милые глазки запомнились мне на всю жизнь ❤️" },
+        { date: "11.04.2026", image: "11.04.2026.png", caption: "" },
+        { date: "11.06.2026", image: "11.06.2026.jpg", caption: "" },
+        { date: "12.06.2026", image: "12.06.2026.jpg", caption: "" },
+        { date: "25.06.2026", image: "25.06.2026.png", caption: "" },
+        { date: "31.07.2026", image: "31.07.2026.png", caption: "" },
+        { date: "06.08.2026", image: "06.08.2026.jpg", caption: "" },
+        { date: "24.08.2026", image: "24.08.2026.jpg", caption: "" },
+        { date: "19.09.2026", image: "19.09.2026.jpg", caption: "" },
+        { date: "30.09.2026", image: "30.09.2026.jpg", caption: "" },
+        { date: "24.10.2026", image: "24.10.2026.jpg", caption: "" },
+        { date: "19.11.2026", image: "19.11.2026.jpg", caption: "" },
+        { date: "20.11.2026", image: "20.11.2026.jpg", caption: "" }
+    ];
+
+    const m = document.getElementById('photoModal');
+    const mDate = document.getElementById('modalDate');
+    const mImg = document.getElementById('modalImg');
+    const card = document.getElementById('polaroidCard');
+
+    document.querySelectorAll('.ornament').forEach((el, idx) => {
+        const clone = el.cloneNode(true);
+        el.parentNode.replaceChild(clone, el);
+        const item = fixedList[idx];
+        if (!item) return;
+
+        clone.addEventListener('click', () => {
+            const tilt = (Math.random() * 5 - 2.5).toFixed(1) + 'deg';
+            card.style.setProperty('--tilt', tilt);
+            mDate.textContent = `Помнишь ${item.date}?`;
+
+            let subText = document.getElementById('modalSubtext');
+            if (!subText) {
+                subText = document.createElement('div');
+                subText.id = 'modalSubtext';
+                subText.className = 'falling-subtext';
+                card.appendChild(subText);
+            }
+
+            if (item.image) {
+                mImg.style.display = 'block';
+                mImg.src = item.image;
+                subText.style.display = 'none';
+            } else {
+                mImg.style.display = 'none';
+                mImg.removeAttribute('src');
+                subText.textContent = item.caption;
+                subText.style.display = 'block';
+            }
+
+            m.classList.remove('closing');
+            m.classList.add('active');
+        });
+    });
+})();
