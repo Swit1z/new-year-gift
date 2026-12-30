@@ -157,18 +157,18 @@ drawRealisticTree();
 // 3. ВСЕ 13 ДАТ НА ЁЛКЕ
 const memories = [
     { date: "01.06.2025", color: "gold",   top: "145px", left: "347px", image: "photo1.jpg",  caption: "Воспоминание от 01.06.2025 ✨" },
-    { date: "11.04.2026", color: "red",    top: "265px", left: "275px", image: "photo2.jpg",  caption: "Воспоминание от 11.04.2026 ✨" },
-    { date: "11.06.2026", color: "blue",   top: "275px", left: "420px", image: "photo3.jpg",  caption: "Воспоминание от 11.06.2026 ✨" },
-    { date: "12.06.2026", color: "purple", top: "410px", left: "215px", image: "photo4.jpg",  caption: "Воспоминание от 12.06.2026 ✨" },
-    { date: "25.06.2026", color: "gold",   top: "435px", left: "347px", image: "photo5.jpg",  caption: "Воспоминание от 25.06.2026 ✨" },
-    { date: "31.07.2026", color: "red",    top: "410px", left: "480px", image: "photo6.jpg",  caption: "Воспоминание от 31.07.2026 ✨" },
-    { date: "06.08.2026", color: "blue",   top: "575px", left: "165px", image: "photo7.jpg",  caption: "Воспоминание от 06.08.2026 ✨" },
-    { date: "24.08.2026", color: "purple", top: "600px", left: "347px", image: "photo8.jpg",  caption: "Воспоминание от 24.08.2026 ✨" },
-    { date: "19.09.2026", color: "gold",   top: "575px", left: "530px", image: "photo9.jpg",  caption: "Воспоминание от 19.09.2026 ✨" },
-    { date: "30.09.2026", color: "red",    top: "735px", left: "120px", image: "photo10.jpg", caption: "Воспоминание от 30.09.2026 ✨" },
-    { date: "24.10.2026", color: "gold",   top: "765px", left: "270px", image: "photo11.jpg", caption: "Воспоминание от 24.10.2026 ✨" },
-    { date: "19.11.2026", color: "blue",   top: "765px", left: "425px", image: "photo12.jpg", caption: "Воспоминание от 19.11.2026 ✨" },
-    { date: "20.11.2026", color: "purple", top: "735px", left: "575px", image: "photo13.jpg", caption: "Воспоминание от 20.11.2026 ✨" }
+    { date: "11.04.2026", color: "red",    top: "265px", left: "275px", image: "11.04.2026.png",  caption: "Воспоминание от 11.04.2026 ✨" },
+    { date: "11.06.2026", color: "blue",   top: "275px", left: "420px", image: "11.06.2026.jpg",  caption: "Воспоминание от 11.06.2026 ✨" },
+    { date: "12.06.2026", color: "purple", top: "410px", left: "215px", image: "12.06.2026.jpg",  caption: "Воспоминание от 12.06.2026 ✨" },
+    { date: "25.06.2026", color: "gold",   top: "435px", left: "347px", image: "25.06.2026.png",  caption: "Воспоминание от 25.06.2026 ✨" },
+    { date: "31.07.2026", color: "red",    top: "410px", left: "480px", image: "31.07.2026.png",  caption: "Воспоминание от 31.07.2026 ✨" },
+    { date: "06.08.2026", color: "blue",   top: "575px", left: "165px", image: "06.08.2026.jpg",  caption: "Воспоминание от 06.08.2026 ✨" },
+    { date: "24.08.2026", color: "purple", top: "600px", left: "347px", image: "24.08.2026.jpg",  caption: "Воспоминание от 24.08.2026 ✨" },
+    { date: "19.09.2026", color: "gold",   top: "575px", left: "530px", image: "19.09.2026.jpg",  caption: "Воспоминание от 19.09.2026 ✨" },
+    { date: "30.09.2026", color: "red",    top: "735px", left: "120px", image: "30.09.2026.jpg", caption: "Воспоминание от 30.09.2026 ✨" },
+    { date: "24.10.2026", color: "gold",   top: "765px", left: "270px", image: "24.10.2026.jpg", caption: "Воспоминание от 24.10.2026 ✨" },
+    { date: "19.11.2026", color: "blue",   top: "765px", left: "425px", image: "19.11.2026.jpg", caption: "Воспоминание от 19.11.2026 ✨" },
+    { date: "20.11.2026", color: "purple", top: "735px", left: "575px", image: "20.11.2026.jpg", caption: "Воспоминание от 20.11.2026 ✨" }
 ];
 
 const tree = document.getElementById('tree');
@@ -836,4 +836,5 @@ function addExtraDecorations() {
 }
 
 addExtraDecorations();
+
 
