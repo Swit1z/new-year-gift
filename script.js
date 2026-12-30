@@ -916,7 +916,7 @@ addExtraDecorations();
 })();
 
 // ОБНОВЛЕНИЕ ШАРОВ И ФОТОГРАФИЙ
-window.addEventListener('DOMContentLoaded', () => {
+(function() {
     const fixedList = [
         { date: "01.06.2025", image: "", caption: "Хотя мы тогда и не были знакомы, но твои милые глазки запомнились мне на всю жизнь ❤️" },
         { date: "11.04.2026", image: "11.04.2026.png", caption: "" },
@@ -972,4 +972,4 @@ window.addEventListener('DOMContentLoaded', () => {
             m.classList.add('active');
         });
     });
-});
+})();
