@@ -1020,3 +1020,24 @@ addExtraDecorations();
         });
     }
 })();
+
+// КОНВЕРТАЦИЯ CANVAS ЁЛКИ В ЛЁГКУЮ СТАТИЧНУЮ КАРТИНКУ (УБИРАЕТ ЛАГИ НА ТЕЛЕФОНЕ)
+(function optimizeTreeCanvasToImage() {
+    const canvas = document.getElementById("pineCanvas");
+    if (!canvas) return;
+
+    const img = document.createElement("img");
+    img.src = canvas.toDataURL("image/png");
+    img.alt = "Новогодняя ёлка";
+    img.style.width = "760px";
+    img.style.height = "980px";
+    img.style.pointerEvents = "none";
+    img.style.userSelect = "none";
+
+    canvas.parentNode.replaceChild(img, canvas);
+
+    // На телефоне убираем 60 тяжёлых радиальных SVG-градиентов ореолов
+    if (window.innerWidth <= 768) {
+        document.querySelectorAll(".garland-halo, .star-halo").forEach(el => el.remove());
+    }
+})();
