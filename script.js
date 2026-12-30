@@ -291,7 +291,7 @@ function createSnowflake() {
 
     setTimeout(() => snow.remove(), 10000);
 }
-setInterval(createSnowflake, 300);
+setInterval(createSnowflake, window.innerWidth <= 768 ? 750 : 300);
 
 // 6. ГЕНЕРАЦИЯ КРАСИВОЙ МНОГОСЛОЙНОЙ ГИРЛЯНДЫ
 function buildBeautifulGarland() {
@@ -608,7 +608,7 @@ const SoundFX = {
         // Создаём салют из радиальных точечных лучей (как на референсе)
         function createDottedFirework(x, y, paletteIdx, scale = 1) {
             const pal = palettes[paletteIdx % palettes.length];
-            const rayCount = Math.floor(68 * scale);
+            const isMobileDevice = window.innerWidth <= 768; const rayCount = Math.floor((isMobileDevice ? 36 : 68) * scale);
             const rays = [];
 
             for (let i = 0; i < rayCount; i++) {
@@ -750,7 +750,7 @@ const SoundFX = {
                     if (ray.sampleTimer >= 0.022) {
                         ray.sampleTimer = 0;
                         ray.history.push({ x: ray.x, y: ray.y });
-                        if (ray.history.length > 26) ray.history.shift();
+                        const maxHist = window.innerWidth <= 768 ? 14 : 26; if (ray.history.length > maxHist) ray.history.shift();
                     }
 
                     // Рисуем цепочку точек от основания луча к яркой головке
@@ -973,3 +973,4 @@ addExtraDecorations();
         });
     });
 })();
+

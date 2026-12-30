@@ -1255,3 +1255,32 @@ body.intro-active .stage {
         max-width: 88vw;
     }
 }
+
+/* ОПТИМИЗАЦИЯ ПРОИЗВОДИТЕЛЬНОСТИ ДЛЯ ТЕЛЕФОНОВ (60 FPS) */
+@media (max-width: 768px) {
+    .modal {
+        backdrop-filter: none !important;
+        background: rgba(0, 0, 0, 0.9) !important;
+    }
+
+    #pineCanvas {
+        filter: none !important;
+    }
+
+    .garland-halo {
+        animation: none !important;
+        opacity: 0.45 !important;
+    }
+
+    .garland-bulb {
+        animation-duration: 3.5s !important;
+    }
+
+    .firework-box-3d {
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85)) !important;
+    }
+
+    .snowflake {
+        will-change: transform;
+    }
+}
