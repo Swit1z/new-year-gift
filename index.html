@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом! 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Стартовый экран и сцена запуска фейерверков -->
+    <div class="intro-overlay" id="introOverlay">
+        <canvas id="fireworksCanvas"></canvas>
+
+        <button class="start-btn" id="startBtn">С Новым Годом! ✨</button>
+
+                        <div class="firework-box-stage" id="fireworkBoxStage">
+            <div class="firework-box-3d" id="fireworkBox" title="Нажми, чтобы запустить салют!">
+                <div class="rockets-bundle">
+                    <div class="rocket-item r1"></div>
+                    <div class="rocket-item r2"></div>
+                    <div class="rocket-item r3"></div>
+                    <div class="rocket-item r4"></div>
+                </div>
+                <div class="fuse-cord">
+                    <div class="fuse-idle-glow"></div>
+                    <div class="fuse-spark" id="fuseSpark"></div>
+                </div>
+                <div class="box-top-rim"></div>
+                <div class="box-front">
+                    <div class="box-shine"></div>
+                    <div class="box-stars">★ ★ ★</div>
+                    <div class="box-badge">
+                        <span class="badge-sub">НОВОГОДНИЙ</span>
+                        <span class="badge-main">САЛЮТ</span>
+                        <span class="badge-year">2027</span>
+                    </div>
+                    <div class="box-stripes"></div>
+                </div>
+                <div class="box-side"></div>
+            </div>
+            <p class="box-hint" id="boxHint">Нажми на батарею салютов, чтобы зажечь фитиль! 🧨</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <h1>С Наступающим Новым Годом! ✨</h1>
+        <p class="subtitle">Нажимай на шарики с датами или на подарки под ёлкой</p>
+    </header>
+
+    <main class="stage">
+        <div class="tree-container" id="tree">
+            <canvas id="pineCanvas" width="760" height="980"></canvas>
+
+            <!-- 5 ярусов гирлянды поверх веток -->
+                        <svg class="garland-svg" id="garlandSvg" viewBox="0 0 760 980">
+                                <defs>
+                    <radialGradient id="starAmbientGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffe57f" stop-opacity="0.65"/>
+                        <stop offset="50%" stop-color="#ffb300" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#ffb300" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="facetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fffde7"/>
+                        <stop offset="50%" stop-color="#ffd54f"/>
+                        <stop offset="100%" stop-color="#ffb300"/>
+                    </linearGradient>
+                    <linearGradient id="facetMid" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffca28"/>
+                        <stop offset="100%" stop-color="#e68a00"/>
+                    </linearGradient>
+                    <linearGradient id="facetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#d47a00"/>
+                        <stop offset="100%" stop-color="#7a3e00"/>
+                    </linearGradient>
+                </defs>
+                <g class="tree-top-star">
+                    <!-- Мягкое сияние вокруг макушки -->
+                    <circle cx="380" cy="34" r="56" fill="url(#starAmbientGlow)" class="star-halo"/>
+
+                    <!-- Крепление-спираль на макушку ели -->
+                    <path d="M 374 52 L 386 52 L 388 68 L 372 68 Z" fill="url(#facetDark)"/>
+                    <ellipse cx="380" cy="57" rx="8" ry="2.2" fill="none" stroke="#ffd54f" stroke-width="1.4"/>
+                    <ellipse cx="380" cy="62" rx="9" ry="2.2" fill="none" stroke="#ffd54f" stroke-width="1.4"/>
+                    <ellipse cx="380" cy="67" rx="10" ry="2.2" fill="none" stroke="#ffd54f" stroke-width="1.4"/>
+
+                    <!-- Объёмная 3D-звезда из 10 светотеневых граней (центр: 380, 34) -->
+                    <!-- Верхний луч -->
+                    <polygon points="380,34 380,4 372,24" fill="url(#facetLight)"/>
+                    <polygon points="380,34 380,4 388,24" fill="url(#facetMid)"/>
+                    <!-- Правый верхний луч -->
+                    <polygon points="380,34 409,26 388,24" fill="url(#facetLight)"/>
+                    <polygon points="380,34 409,26 392,38" fill="url(#facetDark)"/>
+                    <!-- Правый нижний луч -->
+                    <polygon points="380,34 398,58 392,38" fill="url(#facetMid)"/>
+                    <polygon points="380,34 398,58 380,46" fill="url(#facetDark)"/>
+                    <!-- Левый нижний луч -->
+                    <polygon points="380,34 362,58 380,46" fill="url(#facetMid)"/>
+                    <polygon points="380,34 362,58 368,38" fill="url(#facetDark)"/>
+                    <!-- Левый верхний луч -->
+                    <polygon points="380,34 351,26 368,38" fill="url(#facetMid)"/>
+                    <polygon points="380,34 351,26 372,24" fill="url(#facetLight)"/>
+
+                    <!-- Яркий блик в центре граней -->
+                    <circle cx="380" cy="34" r="3" fill="#fffde7" opacity="0.9"/>
+                </g>
+            </svg>
+
+                        <!-- Подарки под ёлкой -->
+            <div class="gifts-row">
+                <div class="gift gift-red" data-gift="0" title="Открыть первое письмо ❤️">
+                    <div class="gift-pattern"></div>
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <div class="gift-lid">
+                        <div class="lid-ribbon"></div>
+                    </div>
+                    <div class="gift-bow">
+                        <span class="bow-loop-l"></span>
+                        <span class="bow-loop-r"></span>
+                        <span class="bow-tail-l"></span>
+                        <span class="bow-tail-r"></span>
+                        <span class="bow-knot"></span>
+                    </div>
+                </div>
+
+                <div class="gift gift-green" data-gift="1" title="Открыть второе письмо ✨">
+                    <div class="gift-pattern"></div>
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <div class="gift-lid">
+                        <div class="lid-ribbon"></div>
+                    </div>
+                    <div class="gift-bow">
+                        <span class="bow-loop-l"></span>
+                        <span class="bow-loop-r"></span>
+                        <span class="bow-tail-l"></span>
+                        <span class="bow-tail-r"></span>
+                        <span class="bow-knot"></span>
+                    </div>
+                </div>
+
+                <div class="gift gift-blue" data-gift="2" title="Открыть третье письмо 💌">
+                    <div class="gift-pattern"></div>
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <div class="gift-lid">
+                        <div class="lid-ribbon"></div>
+                    </div>
+                    <div class="gift-bow">
+                        <span class="bow-loop-l"></span>
+                        <span class="bow-loop-r"></span>
+                        <span class="bow-tail-l"></span>
+                        <span class="bow-tail-r"></span>
+                        <span class="bow-knot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+            <!-- Падающая фотография -->
+    <div class="modal photo-drop-modal" id="photoModal">
+        <div class="falling-photo-box" id="polaroidCard">
+            <img class="falling-photo" id="modalImg" src="" alt="Воспоминание">
+            <div class="falling-date-label" id="modalDate"></div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Модальное окно с анимированным конвертом и письмом -->
+    <div class="modal envelope-modal" id="envelopeModal">
+        <span class="close-envelope" id="closeEnvelope">&times;</span>
+        <div class="envelope-stage">
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <div class="envelope-back"></div>
+                <!-- Выезжающий лист письма -->
+                <div class="letter" id="letterSheet">
+                    <div class="letter-title" id="letterTitle">С Новым Годом!</div>
+                    <div class="letter-body" id="letterBody"></div>
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <!-- Сургучная печать с сердцем -->
+                <div class="heart-seal" id="heartSeal">❤</div>
+            </div>
+            <p class="envelope-hint" id="envelopeHint">Нажми на конверт с сердцем, чтобы открыть</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
