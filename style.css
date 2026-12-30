@@ -1234,3 +1234,24 @@ body.intro-active .stage {
         font-size: 2rem;
     }
 }
+
+/* ТЕКСТОВОЕ ВОСПОМИНАНИЕ БЕЗ ФОТО (ДЛЯ ШАРА 01.06.2025) */
+.falling-subtext {
+    margin-top: 12px;
+    max-width: 520px;
+    padding: 0 20px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: #fff8e7;
+    text-align: center;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95), 0 0 18px rgba(255, 215, 0, 0.55);
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    .falling-subtext {
+        font-size: 1.15rem;
+        max-width: 88vw;
+    }
+}

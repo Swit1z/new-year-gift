@@ -156,7 +156,7 @@ drawRealisticTree();
 
 // 3. ВСЕ 13 ДАТ НА ЁЛКЕ
 const memories = [
-    { date: "01.06.2025", color: "gold",   top: "145px", left: "347px", image: "photo1.jpg",  caption: "Воспоминание от 01.06.2025 ✨" },
+    { date: "01.06.2025", color: "gold",   top: "145px", left: "347px", image: "", caption: "Хотя мы тогда и не были знакомы, но твои милые глазки запомнились мне на всю жизнь ❤️" },
     { date: "11.04.2026", color: "red",    top: "265px", left: "275px", image: "11.04.2026.png",  caption: "Воспоминание от 11.04.2026 ✨" },
     { date: "11.06.2026", color: "blue",   top: "275px", left: "420px", image: "11.06.2026.jpg",  caption: "Воспоминание от 11.06.2026 ✨" },
     { date: "12.06.2026", color: "purple", top: "410px", left: "215px", image: "12.06.2026.jpg",  caption: "Воспоминание от 12.06.2026 ✨" },
@@ -191,7 +191,24 @@ memories.forEach(item => {
         card.style.setProperty('--tilt', tilt);
 
         modalDate.textContent = `Помнишь ${item.date}?`;
-        modalImg.src = item.image;
+        let subText = document.getElementById('modalSubtext');
+        if (!subText) {
+            subText = document.createElement('div');
+            subText.id = 'modalSubtext';
+            subText.className = 'falling-subtext';
+            card.appendChild(subText);
+        }
+
+        if (item.image) {
+            modalImg.style.display = 'block';
+            modalImg.src = item.image;
+            subText.style.display = 'none';
+        } else {
+            modalImg.style.display = 'none';
+            modalImg.src = '';
+            subText.textContent = item.caption;
+            subText.style.display = 'block';
+        }
         
 
         modal.classList.remove('closing');
@@ -836,5 +853,6 @@ function addExtraDecorations() {
 }
 
 addExtraDecorations();
+
 
 
