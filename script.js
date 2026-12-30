@@ -974,3 +974,21 @@ addExtraDecorations();
     });
 })();
 
+
+// ОПТИМИЗАЦИЯ ОТКРЫТИЯ ФОТО НА ТЕЛЕФОНЕ
+(function optimizePhotoModal() {
+    const m = document.getElementById('photoModal');
+    const mImg = document.getElementById('modalImg');
+    if (!m || !mImg) return;
+
+    mImg.decoding = "async";
+
+    const observer = new MutationObserver(() => {
+        if (m.classList.contains('active')) {
+            document.body.classList.add('modal-open');
+        } else {
+            document.body.classList.remove('modal-open');
+        }
+    });
+    observer.observe(m, { attributes: true, attributeFilter: ['class'] });
+})();

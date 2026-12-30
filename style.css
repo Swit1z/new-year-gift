@@ -1284,3 +1284,40 @@ body.intro-active .stage {
         will-change: transform;
     }
 }
+
+/* ЛЁГКАЯ АНИМАЦИЯ ГИРЛЯНДЫ БЕЗ НАГРУЗКИ НА ПРОЦЕССОР ТЕЛЕФОНА */
+@keyframes bulbTwinkleMobile {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .garland-bulb {
+        animation: bulbTwinkleMobile 2s infinite ease-in-out alternate !important;
+        filter: none !important;
+    }
+
+    .tree-top-star {
+        animation: none !important;
+        filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.8)) !important;
+    }
+
+    .mini-star {
+        animation: none !important;
+    }
+
+    /* Ставим фоновые анимации на паузу, пока открыто фото или письмо */
+    body.modal-open .garland-bulb,
+    body.modal-open .snowflake {
+        animation-play-state: paused !important;
+    }
+
+    .falling-photo-box {
+        will-change: transform, opacity;
+        transition: transform 0.55s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.25s ease !important;
+    }
+
+    .falling-photo {
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85) !important;
+    }
+}
