@@ -1321,3 +1321,60 @@ body.intro-active .stage {
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85) !important;
     }
 }
+
+/* ГЛУБОКАЯ ОПТИМИЗАЦИЯ GPU ДЛЯ ТЕЛЕФОНОВ (УБИРАЕМ ВСЕ ТОРМОЗА) */
+@media (max-width: 768px) {
+    .tree-container {
+        will-change: transform;
+        backface-visibility: hidden;
+    }
+
+    /* Убираем тяжёлые многослойные тени с 13 шаров и подарков на телефоне */
+    .ornament {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7) !important;
+        text-shadow: none !important;
+    }
+
+    .mini-bauble, .mini-star, .mini-flake {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        animation: none !important;
+    }
+
+    .gift {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.75) !important;
+    }
+
+    /* Вместо 60 отдельных анимаций лампочек — лёгкая пульсация всего слоя гирлянды */
+    .garland-bulb {
+        animation: none !important;
+    }
+
+    .garland-svg {
+        animation: garlandGroupPulse 2.2s infinite ease-in-out alternate !important;
+        will-change: opacity;
+    }
+
+    @keyframes garlandGroupPulse {
+        0% { opacity: 0.65; }
+        100% { opacity: 1; }
+    }
+
+    /* Упрощаем падение фото: убираем вращение (rotate), оставляем чистое скольжение по Y на GPU */
+    .falling-photo-box {
+        transform: translate3d(0, -100vh, 0) !important;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease !important;
+    }
+
+    .photo-drop-modal.active .falling-photo-box {
+        transform: translate3d(0, 0, 0) !important;
+    }
+
+    .photo-drop-modal.closing .falling-photo-box {
+        transform: translate3d(0, 80vh, 0) !important;
+    }
+
+    .falling-date-label {
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95) !important;
+    }
+}

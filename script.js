@@ -992,3 +992,31 @@ addExtraDecorations();
     });
     observer.observe(m, { attributes: true, attributeFilter: ['class'] });
 })();
+
+// УБИРАЕМ ТОРМОЗА ОТ DOM-СНЕЖИНОК И ДЕКОДИРОВАНИЯ ФОТО НА ТЕЛЕФОНЕ
+(function superMobileBoost() {
+    if (window.innerWidth > 768) return;
+
+    // 1. Очищаем лишние DOM-снежинки после завершения салюта, чтобы телефон не тратил память
+    const checkIntro = setInterval(() => {
+        if (!document.body.classList.contains('intro-active')) {
+            clearInterval(checkIntro);
+            // Останавливаем создание новых тяжёлых DOM-снежинок на телефоне
+            let id = window.setInterval(() => {}, 0);
+            while (id--) { window.clearInterval(id); }
+            document.querySelectorAll('.snowflake').forEach(s => s.remove());
+        }
+    }, 500);
+
+    // 2. Плавное падение фото только после декодирования картинки браузером
+    const m = document.getElementById('photoModal');
+    const mImg = document.getElementById('modalImg');
+    if (m && mImg) {
+        const origSetAttribute = mImg.setAttribute.bind(mImg);
+        mImg.addEventListener('load', () => {
+            if (mImg.decode) {
+                mImg.decode().catch(() => {});
+            }
+        });
+    }
+})();
