@@ -1677,3 +1677,75 @@ body.unlocked-scroll .timeline-section {
     0% { opacity: 0.2; }
     100% { opacity: 0.85; }
 }
+
+/* ФИНАЛЬНОЕ 3D-СЕРДЦЕ ИЗ НАДПИСЕЙ «Я ТЕБЯ ЛЮБЛЮ» НА РАЗНЫХ ЯЗЫКАХ */
+.love-heart-section {
+    display: none;
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 20px auto 90px;
+    padding: 20px 10px 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+}
+
+body.unlocked-scroll .love-heart-section {
+    display: flex;
+}
+
+.heart-glow-bg {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 45, 85, 0.28) 0%, rgba(255, 180, 0, 0.08) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.love-heart-canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+}
+
+#loveHeartCanvas {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    display: block;
+}
+
+.love-heart-caption {
+    margin-top: 10px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: #ffd6e0;
+    text-align: center;
+    text-shadow: 0 0 16px rgba(255, 64, 129, 0.65);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .love-heart-section {
+        margin: 10px auto 60px;
+        padding: 10px 8px 30px;
+    }
+
+    .heart-glow-bg {
+        width: 240px;
+        height: 240px;
+    }
+
+    .love-heart-caption {
+        font-size: 1.1rem;
+        padding: 0 16px;
+    }
+}

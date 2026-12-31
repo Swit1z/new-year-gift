@@ -1297,3 +1297,115 @@ addExtraDecorations();
     }
 })();
 
+
+// 11. ОБЪЁМНОЕ АНИМИРОВАННОЕ 3D-СЕРДЦЕ ИЗ «Я ТЕБЯ ЛЮБЛЮ» НА РАЗНЫХ ЯЗЫКАХ
+(function initMultilingualLoveHeart() {
+    const canvas = document.getElementById('loveHeartCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const phrases = [
+        "Я тебя люблю", "I love you", "Je t'aime", "Te amo", "Ti amo",
+        "Ich liebe dich", "사랑해", "愛してる", "我爱你", "Σ'αγαπώ",
+        "Eu te amo", "Seni seviyorum", "Ik hou van jou", "Jag älskar dig",
+        "Kocham Cię", "Miluji tě", "Te iubesc", "Szeretlek", "Jeg elsker dig",
+        "Minä rakastan sinua", "Volim te", "Mahal kita", "Aku cinta kamu",
+        "Anh yêu em", "ฉันรักคุณ", "أحبك", "אני אוהב אותך",
+        "म तिमीलाई माया गर्छु", "मैं तुमसे प्यार करता हूँ", "Мен сени сүйөм"
+    ];
+
+    const colors = [
+        "#ff4d6d", "#ff758f", "#ffb3c1", "#ffd700", "#ffccd5", "#ff2a55", "#fff0f3"
+    ];
+
+    // Формируем 3D-облако точек в форме объёмного сердца
+    const isMobile = window.innerWidth <= 768;
+    const totalWords = isMobile ? 64 : 95;
+    const items = [];
+
+    for (let i = 0; i < totalWords; i++) {
+        // Параметрическое уравнение сердца + объём по оси Z
+        const t = (Math.PI * 2 * i) / totalWords + (Math.random() - 0.5) * 0.15;
+        const shell = 0.45 + Math.pow(Math.random(), 0.55) * 0.58; // заполняем и контур, и внутренность
+
+        const hx = 16 * Math.pow(Math.sin(t), 3) * shell;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * shell;
+        const hz = (Math.random() - 0.5) * 14 * (1 - shell * 0.35);
+
+        items.push({
+            x: hx,
+            y: hy,
+            z: hz,
+            text: phrases[i % phrases.length],
+            color: colors[i % colors.length],
+            baseSize: isMobile ? (11 + Math.random() * 4) : (12 + Math.random() * 5)
+        });
+    }
+
+    let angleY = 0;
+    let time = 0;
+    let isVisible = false;
+
+    // Запускаем анимацию только когда сердце попадает в область видимости экрана
+    const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+    }, { threshold: 0.05 });
+    observer.observe(canvas);
+
+    function renderHeart() {
+        requestAnimationFrame(renderHeart);
+        if (!isVisible || !document.body.classList.contains('unlocked-scroll')) return;
+
+        const W = canvas.width;
+        const H = canvas.height;
+        const cx = W / 2;
+        const cy = H / 2 - 12;
+
+        ctx.clearRect(0, 0, W, H);
+
+        time += 0.045;
+        angleY += 0.008;
+
+        // Двойное ритмичное сердцебиение (тук-тук)
+        const beat = 1 + 0.055 * Math.pow(Math.sin(time), 4) + 0.025 * Math.pow(Math.sin(time + 0.45), 6);
+        const scaleBase = (W / 40) * beat;
+
+        const cosA = Math.cos(angleY);
+        const sinA = Math.sin(angleY);
+
+        // Проецируем 3D-координаты слов на 2D-холст и сортируем по глубине Z
+        const projected = items.map(p => {
+            const rx = p.x * cosA - p.z * sinA;
+            const rz = p.x * sinA + p.z * cosA;
+            const fov = 42;
+            const perspective = fov / (fov + rz);
+
+            return {
+                screenX: cx + rx * scaleBase * perspective,
+                screenY: cy + p.y * scaleBase * perspective,
+                z: rz,
+                scale: perspective,
+                text: p.text,
+                color: p.color,
+                fontSize: p.baseSize * perspective * (beat * 0.96)
+            };
+        });
+
+        projected.sort((a, b) => b.z - a.z);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i < projected.length; i++) {
+            const w = projected[i];
+            const alpha = Math.max(0.22, Math.min(1, (w.scale - 0.65) * 1.8));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = w.color;
+            ctx.font = `bold ${w.fontSize.toFixed(1)}px Georgia, serif`;
+            ctx.fillText(w.text, w.screenX, w.screenY);
+        }
+        ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(renderHeart);
+})();
