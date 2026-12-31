@@ -1485,3 +1485,40 @@ addExtraDecorations();
 
     requestAnimationFrame(renderHeart);
 })();
+
+// 12. УПРАВЛЕНИЕ ФОНОВОЙ МУЗЫКОЙ (ФАЙЛ music.mp3 В ПАПКЕ ПРОЕКТА)
+(function initBackgroundMusic() {
+    const music = document.getElementById('bgMusic');
+    const toggleBtn = document.getElementById('musicToggleBtn');
+    const startBtn = document.getElementById('startBtn');
+    if (!music || !toggleBtn) return;
+
+    music.volume = 0.35; // Комфортная громкость (35%), чтобы не заглушать салют
+
+    function playMusic() {
+        music.play().then(() => {
+            toggleBtn.textContent = '🔊';
+            toggleBtn.classList.add('playing');
+        }).catch(() => {});
+    }
+
+    function pauseMusic() {
+        music.pause();
+        toggleBtn.textContent = '🔇';
+        toggleBtn.classList.remove('playing');
+    }
+
+    // Автозапуск при нажатии на стартовую кнопку «С Новым Годом!»
+    if (startBtn) {
+        startBtn.addEventListener('click', playMusic);
+    }
+
+    // Ручное переключение кнопкой в углу
+    toggleBtn.addEventListener('click', () => {
+        if (music.paused) {
+            playMusic();
+        } else {
+            pauseMusic();
+        }
+    });
+})();
