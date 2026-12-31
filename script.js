@@ -1107,7 +1107,7 @@ addExtraDecorations();
         });
     }
 
-    // Функция отрисовки волнистой гирлянды с огоньками вдоль всех карточек
+    // Функция отрисовки красивой объёмной волнистой гирлянды с лампочками и ореолами
     function drawWaveGarland() {
         const wrapper = document.getElementById('garlandTimeline');
         const svg = document.getElementById('waveGarlandSvg');
@@ -1121,41 +1121,144 @@ addExtraDecorations();
         svg.innerHTML = '';
         const svgNS = "http://www." + "w3.org/2000/svg";
 
-        // Строим плавную синусоидальную волну сверху вниз
+        const palette = [
+            { id: "w-gold", core: "#fffde7", body: "#ffd54f", glow: "#ff8f00" },
+            { id: "w-ruby", core: "#ffebee", body: "#ff5252", glow: "#c62828" },
+            { id: "w-ice",  core: "#e0f7fa", body: "#40c4ff", glow: "#0277bd" },
+            { id: "w-mint", core: "#e8f5e9", body: "#69f0ae", glow: "#2e7d32" },
+            { id: "w-rose", core: "#fce4ec", body: "#ff6090", glow: "#ad1457" }
+        ];
+
+        // Радиальные градиенты для мягкого светового ореола
+        const defs = document.createElementNS(svgNS, 'defs');
+        palette.forEach(c => {
+            const grad = document.createElementNS(svgNS, 'radialGradient');
+            grad.setAttribute('id', c.id);
+
+            const s1 = document.createElementNS(svgNS, 'stop');
+            s1.setAttribute('offset', '0%');
+            s1.setAttribute('stop-color', c.body);
+            s1.setAttribute('stop-opacity', '0.8');
+
+            const s2 = document.createElementNS(svgNS, 'stop');
+            s2.setAttribute('offset', '50%');
+            s2.setAttribute('stop-color', c.glow);
+            s2.setAttribute('stop-opacity', '0.3');
+
+            const s3 = document.createElementNS(svgNS, 'stop');
+            s3.setAttribute('offset', '100%');
+            s3.setAttribute('stop-color', c.glow);
+            s3.setAttribute('stop-opacity', '0');
+
+            grad.appendChild(s1);
+            grad.appendChild(s2);
+            grad.appendChild(s3);
+            defs.appendChild(grad);
+        });
+        svg.appendChild(defs);
+
         const amplitude = W <= 768 ? W * 0.36 : W * 0.28;
         const centerX = W / 2;
-        const stepY = 20;
+        const stepY = 16;
         const waveLength = 340;
 
-        let pathD = `M ${centerX} 0`;
+        let pathMain = '';
+        let pathTwin = '';
         const points = [];
 
         for (let y = 0; y <= H; y += stepY) {
-            const x = centerX + Math.sin((y / waveLength) * Math.PI * 2) * amplitude;
-            pathD += ` L ${x.toFixed(1)} ${y}`;
-            points.push({ x, y });
+            const angle = (y / waveLength) * Math.PI * 2;
+            const x = centerX + Math.sin(angle) * amplitude;
+            const xTwin = centerX + Math.sin(angle + 0.14) * (amplitude * 0.98);
+
+            pathMain += (y === 0 ? `M ${x.toFixed(1)} ${y}` : ` L ${x.toFixed(1)} ${y}`);
+            pathTwin += (y === 0 ? `M ${xTwin.toFixed(1)} ${y}` : ` L ${xTwin.toFixed(1)} ${y}`);
+            points.push({ x, y, slope: Math.cos(angle) });
         }
 
-        const wire = document.createElementNS(svgNS, 'path');
-        wire.setAttribute('d', pathD);
-        wire.setAttribute('stroke', '#1c3b24');
-        wire.setAttribute('stroke-width', '3');
-        wire.setAttribute('fill', 'none');
-        svg.appendChild(wire);
+        // Тень от провода
+        const wireShadow = document.createElementNS(svgNS, 'path');
+        wireShadow.setAttribute('d', pathMain);
+        wireShadow.setAttribute('stroke', 'rgba(0, 0, 0, 0.55)');
+        wireShadow.setAttribute('stroke-width', '5');
+        wireShadow.setAttribute('fill', 'none');
+        wireShadow.setAttribute('transform', 'translate(2, 4)');
+        svg.appendChild(wireShadow);
 
-        const bulbColors = ['#ffd54f', '#ff5252', '#40c4ff', '#69f0ae', '#ff6090'];
+        // Основной тёмно-изумрудный кабель + переплёт
+        const wire1 = document.createElementNS(svgNS, 'path');
+        wire1.setAttribute('d', pathMain);
+        wire1.setAttribute('stroke', '#14361d');
+        wire1.setAttribute('stroke-width', '3.2');
+        wire1.setAttribute('fill', 'none');
+        svg.appendChild(wire1);
+
+        const wire2 = document.createElementNS(svgNS, 'path');
+        wire2.setAttribute('d', pathTwin);
+        wire2.setAttribute('stroke', '#225430');
+        wire2.setAttribute('stroke-width', '1.8');
+        wire2.setAttribute('stroke-dasharray', '6 5');
+        wire2.setAttribute('fill', 'none');
+        svg.appendChild(wire2);
+
+        // Объёмные лампочки на цоколях вдоль волны
+        const isMobile = W <= 768;
+        const stepIndex = isMobile ? 3 : 2;
+
         points.forEach((pt, idx) => {
-            if (idx % 2 !== 0) return;
-            const color = bulbColors[(idx / 2) % bulbColors.length];
-            const bulb = document.createElementNS(svgNS, 'circle');
-            bulb.setAttribute('cx', pt.x.toFixed(1));
-            bulb.setAttribute('cy', pt.y.toFixed(1));
-            bulb.setAttribute('r', '5.5');
-            bulb.setAttribute('fill', color);
-            svg.appendChild(bulb);
+            if (idx === 0 || idx % stepIndex !== 0) return;
+
+            const color = palette[(idx / stepIndex) % palette.length];
+            const side = idx % (stepIndex * 2) === 0 ? 1 : -1;
+            const tilt = side * 32 - pt.slope * 18;
+            const delay = ((idx * 0.19) % 2.2).toFixed(2) + 's';
+
+            // 1. Мягкий ореол свечения
+            const halo = document.createElementNS(svgNS, 'circle');
+            halo.setAttribute('cx', pt.x.toFixed(1));
+            halo.setAttribute('cy', (pt.y + 8).toFixed(1));
+            halo.setAttribute('r', isMobile ? '22' : '28');
+            halo.setAttribute('fill', `url(#${color.id})`);
+            halo.setAttribute('class', 'wave-halo');
+            halo.style.animationDelay = delay;
+            svg.appendChild(halo);
+
+            // 2. Группа лампочки (цоколь + колба + светящаяся нить)
+            const g = document.createElementNS(svgNS, 'g');
+            g.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
+            g.setAttribute('class', 'wave-bulb-group');
+            g.style.animationDelay = delay;
+
+            const socket = document.createElementNS(svgNS, 'rect');
+            socket.setAttribute('x', '-2.6');
+            socket.setAttribute('y', '-1');
+            socket.setAttribute('width', '5.2');
+            socket.setAttribute('height', '5');
+            socket.setAttribute('rx', '1.2');
+            socket.setAttribute('fill', '#1d3b25');
+            socket.setAttribute('stroke', '#386641');
+            socket.setAttribute('stroke-width', '0.6');
+            g.appendChild(socket);
+
+            const glass = document.createElementNS(svgNS, 'ellipse');
+            glass.setAttribute('cx', '0');
+            glass.setAttribute('cy', '9.5');
+            glass.setAttribute('rx', '5.2');
+            glass.setAttribute('ry', '7.8');
+            glass.setAttribute('fill', color.body);
+            g.appendChild(glass);
+
+            const core = document.createElementNS(svgNS, 'ellipse');
+            core.setAttribute('cx', '-0.8');
+            core.setAttribute('cy', '8.5');
+            core.setAttribute('rx', '2.1');
+            core.setAttribute('ry', '4.2');
+            core.setAttribute('fill', color.core);
+            g.appendChild(core);
+
+            svg.appendChild(g);
         });
     }
-
     window.addEventListener('resize', drawWaveGarland);
 
     // В) Отслеживаем открытие всех 13 игрушек и 3 подарков
@@ -1193,3 +1296,4 @@ addExtraDecorations();
         });
     }
 })();
+

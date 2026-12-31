@@ -1658,3 +1658,22 @@ body.unlocked-scroll .timeline-section {
         bottom: 8px;
     }
 }
+
+/* УЛУЧШЕННОЕ МЕРЦАНИЕ НИЖНЕЙ ВОЛНИСТОЙ ГИРЛЯНДЫ */
+.wave-bulb-group {
+    animation: waveBulbTwinkle 2.2s infinite ease-in-out alternate;
+}
+
+.wave-halo {
+    animation: waveHaloGlow 2.2s infinite ease-in-out alternate;
+}
+
+@keyframes waveBulbTwinkle {
+    0% { opacity: 0.55; }
+    100% { opacity: 1; }
+}
+
+@keyframes waveHaloGlow {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.85; }
+}
