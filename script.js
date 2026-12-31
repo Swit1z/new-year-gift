@@ -1298,8 +1298,9 @@ addExtraDecorations();
 })();
 
 
-// 11. ОБЪЁМНОЕ АНИМИРОВАННОЕ 3D-СЕРДЦЕ ИЗ «Я ТЕБЯ ЛЮБЛЮ» НА РАЗНЫХ ЯЗЫКАХ
-(function initMultilingualLoveHeart() {
+
+// 11. КРАСИВОЕ ОБЪЁМНОЕ 3D-СЕРДЦЕ ИЗ «Я ТЕБЯ ЛЮБЛЮ» НА РАЗНЫХ ЯЗЫКАХ
+(function initBeautifulLoveHeart() {
     const canvas = document.getElementById('loveHeartCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -1311,42 +1312,72 @@ addExtraDecorations();
         "Kocham Cię", "Miluji tě", "Te iubesc", "Szeretlek", "Jeg elsker dig",
         "Minä rakastan sinua", "Volim te", "Mahal kita", "Aku cinta kamu",
         "Anh yêu em", "ฉันรักคุณ", "أحبك", "אני אוהב אותך",
-        "म तिमीलाई माया गर्छु", "मैं तुमसे प्यार करता हूँ", "Мен сени сүйөм"
+        "Мен сени сүйөм", "Я кохаю тебе", "Ես քեզ սիրում եմ"
     ];
 
-    const colors = [
-        "#ff4d6d", "#ff758f", "#ffb3c1", "#ffd700", "#ffccd5", "#ff2a55", "#fff0f3"
-    ];
-
-    // Формируем 3D-облако точек в форме объёмного сердца
     const isMobile = window.innerWidth <= 768;
-    const totalWords = isMobile ? 64 : 95;
     const items = [];
 
-    for (let i = 0; i < totalWords; i++) {
-        // Параметрическое уравнение сердца + объём по оси Z
-        const t = (Math.PI * 2 * i) / totalWords + (Math.random() - 0.5) * 0.15;
-        const shell = 0.45 + Math.pow(Math.random(), 0.55) * 0.58; // заполняем и контур, и внутренность
-
-        const hx = 16 * Math.pow(Math.sin(t), 3) * shell;
-        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * shell;
-        const hz = (Math.random() - 0.5) * 14 * (1 - shell * 0.35);
+    // 1. Внешний чёткий контур сердца (2 кольца, чтобы форма была идеальной)
+    const contourCount = isMobile ? 38 : 54;
+    for (let i = 0; i < contourCount; i++) {
+        const t = (Math.PI * 2 * i) / contourCount;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const hz = Math.sin(t * 3) * 3.5;
 
         items.push({
             x: hx,
             y: hy,
             z: hz,
             text: phrases[i % phrases.length],
-            color: colors[i % colors.length],
-            baseSize: isMobile ? (11 + Math.random() * 4) : (12 + Math.random() * 5)
+            isContour: true,
+            baseSize: isMobile ? 12.5 : 14.5
         });
     }
+
+    // 2. Внутренний объёмный слой (равномерная спираль Фибоначчи внутри сердца)
+    const innerCount = isMobile ? 34 : 52;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (let j = 0; j < innerCount; j++) {
+        const frac = (j + 0.5) / innerCount;
+        const shell = 0.25 + Math.sqrt(frac) * 0.65;
+        const t = j * goldenAngle;
+
+        const hx = 16 * Math.pow(Math.sin(t), 3) * shell;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * shell;
+        // Выпуклый объём в центре (как подушечка сердца)
+        const dome = Math.sqrt(Math.max(0, 1 - shell * shell)) * 7.5;
+        const hz = (j % 2 === 0 ? 1 : -1) * dome;
+
+        items.push({
+            x: hx,
+            y: hy,
+            z: hz,
+            text: phrases[(j + 7) % phrases.length],
+            isContour: false,
+            baseSize: isMobile ? 11 : 13
+        });
+    }
+
+    // 3. Мерцающие золотые и розовые искорки вокруг сердца
+    const sparkles = Array.from({ length: isMobile ? 24 : 40 }, (_, k) => {
+        const t = (Math.PI * 2 * k) / (isMobile ? 24 : 40);
+        const dist = 1.06 + Math.random() * 0.16;
+        return {
+            x: 16 * Math.pow(Math.sin(t), 3) * dist,
+            y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * dist,
+            z: (Math.random() - 0.5) * 10,
+            phase: Math.random() * Math.PI * 2,
+            size: 1.5 + Math.random() * 2.2,
+            gold: k % 3 === 0
+        };
+    });
 
     let angleY = 0;
     let time = 0;
     let isVisible = false;
 
-    // Запускаем анимацию только когда сердце попадает в область видимости экрана
     const observer = new IntersectionObserver((entries) => {
         isVisible = entries[0].isIntersecting;
     }, { threshold: 0.05 });
@@ -1359,25 +1390,52 @@ addExtraDecorations();
         const W = canvas.width;
         const H = canvas.height;
         const cx = W / 2;
-        const cy = H / 2 - 12;
+        const cy = H / 2 - 14;
 
         ctx.clearRect(0, 0, W, H);
 
-        time += 0.045;
-        angleY += 0.008;
+        time += 0.048;
+        // Мягкое покачивание влево-вправо (от -28° до +28°), чтобы контур сердца всегда оставался узнаваемым
+        angleY = Math.sin(time * 0.35) * 0.48;
 
         // Двойное ритмичное сердцебиение (тук-тук)
-        const beat = 1 + 0.055 * Math.pow(Math.sin(time), 4) + 0.025 * Math.pow(Math.sin(time + 0.45), 6);
-        const scaleBase = (W / 40) * beat;
+        const beat = 1 + 0.06 * Math.pow(Math.sin(time), 4) + 0.03 * Math.pow(Math.sin(time + 0.45), 6);
+        const scaleBase = (W / 38.5) * beat;
+
+        // Мягкое внутреннее свечение сердца
+        const radialGlow = ctx.createRadialGradient(cx, cy + 10, 15, cx, cy + 10, W * 0.38 * beat);
+        radialGlow.addColorStop(0, "rgba(255, 30, 86, 0.32)");
+        radialGlow.addColorStop(0.55, "rgba(255, 77, 109, 0.12)");
+        radialGlow.addColorStop(1, "rgba(255, 77, 109, 0)");
+        ctx.fillStyle = radialGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy + 10, W * 0.38 * beat, 0, Math.PI * 2);
+        ctx.fill();
 
         const cosA = Math.cos(angleY);
         const sinA = Math.sin(angleY);
+        const fov = 46;
 
-        // Проецируем 3D-координаты слов на 2D-холст и сортируем по глубине Z
+        // Рисуем искорки вокруг контура
+        sparkles.forEach(s => {
+            const rx = s.x * cosA - s.z * sinA;
+            const rz = s.x * sinA + s.z * cosA;
+            const p = fov / (fov + rz);
+            const sx = cx + rx * scaleBase * p;
+            const sy = cy + s.y * scaleBase * p;
+            const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(time * 1.4 + s.phase));
+
+            ctx.globalAlpha = twinkle;
+            ctx.fillStyle = s.gold ? "#ffd700" : "#ff8fa3";
+            ctx.beginPath();
+            ctx.arc(sx, sy, s.size * p, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Проецируем и сортируем все фразы по глубине
         const projected = items.map(p => {
             const rx = p.x * cosA - p.z * sinA;
             const rz = p.x * sinA + p.z * cosA;
-            const fov = 42;
             const perspective = fov / (fov + rz);
 
             return {
@@ -1386,7 +1444,7 @@ addExtraDecorations();
                 z: rz,
                 scale: perspective,
                 text: p.text,
-                color: p.color,
+                isContour: p.isContour,
                 fontSize: p.baseSize * perspective * (beat * 0.96)
             };
         });
@@ -1398,12 +1456,30 @@ addExtraDecorations();
 
         for (let i = 0; i < projected.length; i++) {
             const w = projected[i];
-            const alpha = Math.max(0.22, Math.min(1, (w.scale - 0.65) * 1.8));
+            // Передний план — яркий кремово-золотой и алый, задний — приглушённый бордовый
+            const depthNorm = Math.max(0, Math.min(1, (1.18 - w.scale) / 0.36));
+            const alpha = Math.max(0.28, 1 - depthNorm * 0.68);
             ctx.globalAlpha = alpha;
-            ctx.fillStyle = w.color;
+
+            if (w.isContour && w.z < 1) {
+                ctx.fillStyle = w.z < -2 ? "#fff0f3" : "#ff758f";
+            } else if (w.z < -2.5) {
+                ctx.fillStyle = "#ffd166";
+            } else {
+                ctx.fillStyle = "#ff4d6d";
+            }
+
             ctx.font = `bold ${w.fontSize.toFixed(1)}px Georgia, serif`;
             ctx.fillText(w.text, w.screenX, w.screenY);
         }
+
+        // Центральное сияющее признание в самом сердце
+        ctx.globalAlpha = 0.96;
+        ctx.fillStyle = "#ffffff";
+        const centerFont = (isMobile ? 22 : 27) * beat;
+        ctx.font = `bold ${centerFont.toFixed(1)}px Georgia, serif`;
+        ctx.fillText("Я тебя люблю ❤️", cx, cy - 4);
+
         ctx.globalAlpha = 1;
     }
 
