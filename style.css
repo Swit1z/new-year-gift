@@ -1378,3 +1378,283 @@ body.intro-active .stage {
         text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95) !important;
     }
 }
+
+/* 1. ПЛАВНЫЙ GPU-СНЕГ БЕЗ ЛАГОВ НА ТЕЛЕФОНЕ И ПК */
+.gpu-snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.gpu-flake {
+    position: absolute;
+    top: -30px;
+    color: #fff;
+    user-select: none;
+    will-change: transform;
+    animation: gpuSnowFall linear infinite;
+}
+
+@keyframes gpuSnowFall {
+    0% { transform: translate3d(0, -20px, 0); }
+    100% { transform: translate3d(var(--drift, 15px), 108vh, 0); }
+}
+
+/* 2. ЭКРАН ЁЛКИ И РАЗБЛОКИРОВКА ПРОКРУТКИ ВНИЗ */
+.hero-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+body.unlocked-scroll {
+    height: auto !important;
+    min-height: 100vh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+.scroll-banner {
+    display: none;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 34, 0.88);
+    border: 1px solid rgba(255, 215, 0, 0.55);
+    color: #ffe875;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    text-align: center;
+    z-index: 40;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+    animation: bannerFloat 2s infinite ease-in-out;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+body.unlocked-scroll .scroll-banner {
+    display: block;
+}
+
+.scroll-arrow {
+    display: inline-block;
+    font-size: 1.3rem;
+    line-height: 0.8;
+    font-weight: bold;
+}
+
+@keyframes bannerFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-6px); }
+}
+
+/* 3. НИЖНЯЯ СЕКЦИЯ: ВОЛНИСТАЯ ГИРЛЯНДА С ФОТОГРАФИЯМИ И ТЕКСТОМ */
+.timeline-section {
+    display: none;
+    width: 100%;
+    max-width: 960px;
+    padding: 60px 20px 100px;
+    position: relative;
+    z-index: 15;
+}
+
+body.unlocked-scroll .timeline-section {
+    display: block;
+}
+
+.timeline-heading {
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.2rem;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+    margin-bottom: 8px;
+}
+
+.timeline-subheading {
+    text-align: center;
+    color: #a8bacd;
+    font-size: 1rem;
+    margin-bottom: 50px;
+}
+
+.garland-timeline-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.wave-garland-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.timeline-items {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 65px;
+}
+
+.timeline-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+}
+
+.timeline-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* Карточка фото на прищепке */
+.pinned-photo-card {
+    position: relative;
+    width: 44%;
+    background: #fffdf8;
+    padding: 14px 14px 22px;
+    border-radius: 6px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 215, 0, 0.25);
+    transform: rotate(var(--card-tilt, -2deg));
+    transition: transform 0.3s ease;
+}
+
+.pinned-photo-card:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+/* Деревянная прищепка сверху фото */
+.clothespin {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 30px;
+    background: linear-gradient(90deg, #b8864b, #deb887, #9c6b30);
+    border-radius: 3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    z-index: 5;
+}
+
+.clothespin::after {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: -1px;
+    right: -1px;
+    height: 3px;
+    background: #555;
+}
+
+.pinned-photo-card img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+}
+
+.pinned-quote-only {
+    padding: 28px 20px;
+    background: linear-gradient(135deg, #241914 0%, #161d26 100%);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    color: #fff5d6;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    text-align: center;
+    border-radius: 4px;
+}
+
+/* Красивый блок текста рядом с фотографией */
+.timeline-text-box {
+    width: 44%;
+    background: rgba(20, 29, 41, 0.82);
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    position: relative;
+}
+
+.timeline-date-badge {
+    display: inline-block;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed rgba(255, 215, 0, 0.4);
+}
+
+.timeline-story {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: #f1f5f9;
+}
+
+/* Адаптация нижней гирлянды под телефон */
+@media (max-width: 768px) {
+    .timeline-section {
+        padding: 40px 16px 80px;
+    }
+
+    .timeline-heading {
+        font-size: 1.6rem;
+    }
+
+    .timeline-subheading {
+        font-size: 0.9rem;
+        margin-bottom: 35px;
+    }
+
+    .timeline-items {
+        gap: 48px;
+    }
+
+    .timeline-row,
+    .timeline-row:nth-child(even) {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .pinned-photo-card {
+        width: 88%;
+    }
+
+    .timeline-text-box {
+        width: 92%;
+        padding: 18px 20px;
+        text-align: center;
+    }
+
+    .timeline-story {
+        font-size: 1rem;
+    }
+
+    .scroll-banner {
+        font-size: 0.78rem;
+        padding: 7px 14px;
+        bottom: 8px;
+    }
+}

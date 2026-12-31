@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>С Новым Годом! 🎄</title>
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
         </div>
     </div>
 
-    <header class="header">
+    <div class="hero-screen"><header class="header">
         <h1>С Наступающим Новым Годом! ✨</h1>
         <p class="subtitle">Нажимай на шарики с датами или на подарки под ёлкой</p>
     </header>
@@ -158,6 +158,18 @@
             </div>
         </div>
     </main>
+    <div class="scroll-banner" id="scrollBanner">✨ Все воспоминания и письма открыты! Листай вниз ✨<br><span class="scroll-arrow">⌄</span></div>
+    </div>
+
+    <!-- Нижняя секция: волнистая гирлянда с фотографиями и текстом -->
+    <section class="timeline-section" id="timelineSection">
+        <h2 class="timeline-heading">Наша гирлянда воспоминаний ✨</h2>
+        <p class="timeline-subheading">Каждый момент, который сделал этот год особенным</p>
+        <div class="garland-timeline-wrapper" id="garlandTimeline">
+            <svg class="wave-garland-svg" id="waveGarlandSvg" preserveAspectRatio="none"></svg>
+            <div class="timeline-items" id="timelineItems"></div>
+        </div>
+    </section>
 
             <!-- Падающая фотография -->
     <div class="modal photo-drop-modal" id="photoModal">
@@ -188,9 +200,10 @@
         </div>
     </div>
 
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>
+
 
 
 

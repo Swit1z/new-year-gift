@@ -1041,3 +1041,155 @@ addExtraDecorations();
         document.querySelectorAll(".garland-halo, .star-halo").forEach(el => el.remove());
     }
 })();
+
+// 10. ВОЗВРАЩАЕМ ПЛАВНЫЙ GPU-СНЕГ (БЕЗ ЛАГОВ НА ТЕЛЕФОНЕ) + ОТСЛЕЖИВАНИЕ ПРОГРЕССА + ВОЛНИСТАЯ ГИРЛЯНДА
+(function initTimelineAndSnow() {
+    // А) Создаём лёгкий слой GPU-снежинок (работает плавно даже на слабых телефонах)
+    document.querySelectorAll('.snowflake').forEach(s => s.remove());
+    const snowLayer = document.createElement('div');
+    snowLayer.className = 'gpu-snow-layer';
+    const flakeCount = window.innerWidth <= 768 ? 22 : 42;
+
+    for (let i = 0; i < flakeCount; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'gpu-flake';
+        flake.textContent = '❄';
+        flake.style.left = (Math.random() * 98) + 'vw';
+        flake.style.fontSize = (10 + Math.random() * 12) + 'px';
+        flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+        flake.style.setProperty('--drift', ((Math.random() - 0.5) * 60).toFixed(0) + 'px');
+        flake.style.animationDuration = (6 + Math.random() * 7).toFixed(1) + 's';
+        flake.style.animationDelay = (-Math.random() * 10).toFixed(1) + 's';
+        snowLayer.appendChild(flake);
+    }
+    document.body.appendChild(snowLayer);
+
+    // Б) Данные для нижней гирлянды (Меняй тексты под себя здесь!)
+    const timelineData = [
+        { date: "01.06.2025", image: "", text: "Хотя мы тогда и не были знакомы, но твои милые глазки запомнились мне на всю жизнь ❤️" },
+        { date: "11.04.2026", image: "11.04.2026.png", text: "Тот самый день, с которого началось столько всего тёплого и важного для нас ✨" },
+        { date: "11.06.2026", image: "11.06.2026.jpg", text: "Мгновение, которое хочется пересматривать снова и снова с улыбкой ❤️" },
+        { date: "12.06.2026", image: "12.06.2026.jpg", text: "Рядом с тобой даже самый обычный день превращается в маленький праздник 🌟" },
+        { date: "25.06.2026", image: "25.06.2026.png", text: "Летнее тепло, твоя улыбка и чувство, что всё вокруг на своих местах ✨" },
+        { date: "31.07.2026", image: "31.07.2026.png", text: "Ещё одна яркая страница нашего лета, которую я буду бережно хранить 💛" },
+        { date: "06.08.2026", image: "06.08.2026.jpg", text: "Спасибо за каждую минуту, проведённую вместе, и за твоё тепло ❤️" },
+        { date: "24.08.2026", image: "24.08.2026.jpg", text: "Момент, когда понимаешь, как же здорово просто быть рядом ✨" },
+        { date: "19.09.2026", image: "19.09.2026.jpg", text: "Осень началась красиво, потому что ты была рядом 🍂❤️" },
+        { date: "30.09.2026", image: "30.09.2026.jpg", text: "Ещё одно воспоминание в нашу копилку счастливых дней ✨" },
+        { date: "24.10.2026", image: "24.10.2026.jpg", text: "Даже в прохладные дни рядом с тобой всегда уютно и светло 🕯️" },
+        { date: "19.11.2026", image: "19.11.2026.jpg", text: "Каждый такой кадр напоминает, сколько всего прекрасного мы уже прошли 💫" },
+        { date: "20.11.2026", image: "20.11.2026.jpg", text: "И пусть в новом году таких счастливых фотографий станет в сто раз больше! 🥂❤️" }
+    ];
+
+    // Строим карточки на прищепках
+    const itemsContainer = document.getElementById('timelineItems');
+    if (itemsContainer) {
+        timelineData.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'timeline-row';
+
+            const tilt = (idx % 2 === 0 ? -2.2 : 2.2) + 'deg';
+            const mediaHtml = item.image
+                ? `<img src="${item.image}" alt="${item.date}" loading="lazy">`
+                : `<div class="pinned-quote-only">«${item.text}»</div>`;
+
+            row.innerHTML = `
+                <div class="pinned-photo-card" style="--card-tilt: ${tilt}">
+                    <div class="clothespin"></div>
+                    ${mediaHtml}
+                </div>
+                <div class="timeline-text-box">
+                    <div class="timeline-date-badge">${item.date}</div>
+                    <div class="timeline-story">${item.text}</div>
+                </div>
+            `;
+            itemsContainer.appendChild(row);
+        });
+    }
+
+    // Функция отрисовки волнистой гирлянды с огоньками вдоль всех карточек
+    function drawWaveGarland() {
+        const wrapper = document.getElementById('garlandTimeline');
+        const svg = document.getElementById('waveGarlandSvg');
+        if (!wrapper || !svg) return;
+
+        const W = wrapper.offsetWidth;
+        const H = wrapper.offsetHeight;
+        if (W === 0 || H === 0) return;
+
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.innerHTML = '';
+        const svgNS = "http://www." + "w3.org/2000/svg";
+
+        // Строим плавную синусоидальную волну сверху вниз
+        const amplitude = W <= 768 ? W * 0.36 : W * 0.28;
+        const centerX = W / 2;
+        const stepY = 20;
+        const waveLength = 340;
+
+        let pathD = `M ${centerX} 0`;
+        const points = [];
+
+        for (let y = 0; y <= H; y += stepY) {
+            const x = centerX + Math.sin((y / waveLength) * Math.PI * 2) * amplitude;
+            pathD += ` L ${x.toFixed(1)} ${y}`;
+            points.push({ x, y });
+        }
+
+        const wire = document.createElementNS(svgNS, 'path');
+        wire.setAttribute('d', pathD);
+        wire.setAttribute('stroke', '#1c3b24');
+        wire.setAttribute('stroke-width', '3');
+        wire.setAttribute('fill', 'none');
+        svg.appendChild(wire);
+
+        const bulbColors = ['#ffd54f', '#ff5252', '#40c4ff', '#69f0ae', '#ff6090'];
+        points.forEach((pt, idx) => {
+            if (idx % 2 !== 0) return;
+            const color = bulbColors[(idx / 2) % bulbColors.length];
+            const bulb = document.createElementNS(svgNS, 'circle');
+            bulb.setAttribute('cx', pt.x.toFixed(1));
+            bulb.setAttribute('cy', pt.y.toFixed(1));
+            bulb.setAttribute('r', '5.5');
+            bulb.setAttribute('fill', color);
+            svg.appendChild(bulb);
+        });
+    }
+
+    window.addEventListener('resize', drawWaveGarland);
+
+    // В) Отслеживаем открытие всех 13 игрушек и 3 подарков
+    const openedOrnaments = new Set();
+    const openedGifts = new Set();
+    let unlocked = false;
+
+    function checkAllOpened() {
+        if (unlocked) return;
+        if (openedOrnaments.size >= 13 && openedGifts.size >= 3) {
+            unlocked = true;
+            document.body.classList.add('unlocked-scroll');
+            setTimeout(drawWaveGarland, 100);
+        }
+    }
+
+    document.querySelectorAll('.ornament').forEach((el, idx) => {
+        el.addEventListener('click', () => {
+            openedOrnaments.add(idx);
+            checkAllOpened();
+        });
+    });
+
+    document.querySelectorAll('.gift').forEach(gift => {
+        gift.addEventListener('click', () => {
+            openedGifts.add(gift.dataset.gift);
+            checkAllOpened();
+        });
+    });
+
+    const banner = document.getElementById('scrollBanner');
+    if (banner) {
+        banner.addEventListener('click', () => {
+            document.getElementById('timelineSection').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+})();
